@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <script src="formular.js" defer></script>
+        <title>KleiderMitWeg</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta charset="utf-8">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <style> 
+            #formular, #ab {display: none;}
+            .form-control:focus {
+                border-color:  #8cb1cd;
+                box-shadow: 0 0 0 0.25rem rgba(140, 177, 205, 0.25);
+            }
+            .form-control{
+                padding: 0.2rem;
+            }
+            
+            .form-check-input:checked{
+                background-color: #8cb1cd;
+                border-color:  #8cb1cd;
+            }
+
+            .form-check-input:focus{
+                background-color: #8cb1cd;
+                border-color:  #8cb1cd;
+                box-shadow: 0 0 0 0.25rem rgba(140, 177, 205, 0.25);
+            }
+
+            
+            .form-select:focus{
+                border-color:  #8cb1cd;
+                box-shadow: 0 0 0 0.25rem rgba(140, 177, 205, 0.25);
+            }
+            .btn-custom {
+                background-color: #8cb1cd;
+            }
+
+        </style>
+
+    </head>
+    <body class="d-flex flex-column min-vh-100">
+        <header >
+            <nav class="navbar navbar-expand-sm fixed-top" style="background-color: #8cb1cd;">
+                <img src="bilder/Logo.png" height="100" width="150" alt="Logo KleiderMitWeg">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse pt-sm-5 justify-content-end" id="collapsibleNavbar">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                        <a class ="nav-link active ps-3" href="index.html">Spenden </a>
+                        </li>
+                        <li class="nav-item">
+                        <a class ="nav-link ps-3" href="wasist.html">Was ist KleiderMitWeg</a>
+                        </li>
+                        <li class="nav-item">
+                        <a class ="nav-link ps-3" href="krisen.html">aktuelle Krisengebiete </a>
+                        </li>
+                        <li class="nav-item">
+                        <a class ="nav-link ps-3" href="faq.html">FAQ </a>
+                        </li>
+                        <li class="nav-item">
+                        <a class ="nav-link ps-3" href="kontakt.html">Kontakt </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <main class="ps-3 pe-3 pb-3  d-flex flex-column flex-grow-1" style="padding-top: 130px;">
+            <div id="index" class="container-fluid pt-lg-5 mt-lg-5">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-4 mb-4 text-center">
+                    <button  type="button" class="btn btn-outline-light text-dark  w-100" id="abholung"> 
+                        <img src="bilder/Hause.png" class="img-fluid mb-2" style="max-width: 280px;" alt="Wagen mit Logo">
+                        <br>
+                        Abholung zu Hause </button>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <button type="button" class="btn btn-outline-light text-dark  w-100" id="stelle"> 
+                        <img src="bilder/Stelle.png" class="img-fluid mb-2" style="max-width: 280px;" alt="Geschäftsstelle">
+                        <br>
+                        Übergabe an der Geschäftsstelle </button>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                    <a href="wasist.html" id="link" class="link-dark">Was ist KleiderMitWeg?</a>
+                </div>
+            </div>
+            </div>
+
+            <form id="formular" class="d-flex flex-column flex-grow-1">
+                <!-- Abschnitt: Art der Kleidung -->
+                <div id="art" class="d-none d-flex flex-column flex-grow-1">
+                    <div class="flex-grow-1">
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-5 mb-3">
+                            <h1>Art der Kleidung</h1> 
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-2 mb-4">
+                            <h2>Oberteile</h2>
+                                <label for="warmober">Warmwetter</label>
+                                <input type="number" min="0" value="0" id="warmober" name="warmober" class="kleider w-100 form-control">
+                                <label for="kaltober"> Kaltwetter</label>
+                                <input type="number" min="0" value="0" id="kaltober" name="kaltober" class="kleider w-100 form-control">
+                        </div>
+                        <div class="col-12 col-md-2 offset-md-1 mb-4 ">
+                            <h2>Unterteile</h2>
+                                <label for="warmunter"> Warmwetter</label>
+                                <input type="number" min="0" value="0" id="warmunter" name="warmunter" class="kleider w-100 form-control">
+                                <label for="kaltunter"> Kaltwetter</label>
+                                <input type="number" min="0" value="0" id="kaltunter" name="kaltunter" class="kleider w-100 form-control">
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-2">
+                            <h2>Schuhe</h2>
+                                <label for="warmsch"> Warmwetter</label>
+                                <input type="number" min="0" value="0" id="warmsch" name="warmsch"class="kleider w-100 form-control">
+                                <label for="kaltsch"> Kaltwetter</label>
+                                <input type="number" min="0" value="0" id="kaltsch" name="kaltsch" class="kleider w-100 form-control">
+                        </div>
+                        <div class="col-12 col-md-2  offset-md-1">
+                            <h2>Weiteres</h2>
+                                <label for="mutze"> Mützen</label><br>
+                                <input type="number" min="0" value="0" id="mutze" name="mutze" class="kleider w-100 form-control">
+                                <label for="schal"> Schals</label><br>
+                                <input type="number" min="0" value="0" id="schal"  name="schal"class="kleider w-100 form-control">
+                                <label for="hut"> Hüte</label><br>
+                                <input type="number" min="0" value="0" id="hut" name="hut" class="kleider w-100 form-control">
+                                <label for="hand"> Handschuhe</label><br>
+                                <input type="number" min="0" value="0" id="hand" name="hand" class="kleider w-100 form-control">
+                        </div>
+                    </div>
+                    </div>
+                    <div class="row" id="kleiderempty">
+                        <div class="col-12 mb-3 text-center" style="color: #e17d6d;">
+                            Wähle mindestens ein Kleidungsstück zum spenden! 
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-6 col-md-2 mb-3">
+                            <button type="button" id="z1" class="btn btn-outline-dark disabled w-100 btn-custom">Zurück! </button>
+                        </div>
+                        <div class="col-6 col-md-2  offset-md-1 mb-3">
+                            <button type="button" id="w1" class="btn btn-outline-dark  w-100 btn-custom">Weiter! </button>
+                        </div>
+                    </div>
+                </div>
+
+            <!-- Abschnitt: Krisengebiet -->
+            <div id="krise" class="d-none d-flex flex-column flex-grow-1" >
+                 <div class="row justify-content-center">
+                    <div class="col-12 col-md-5 mb-3">
+                            <h1>Krisengebiet</h1>
+                        </div>
+                </div>
+                <div class="row justify-content-center flex-grow-1">
+                    <div class="col-12 col-md-5 mb-3">
+                            <input type="radio" name="krise" id="krise1" value="Sommerland" required class="mb-3 form-check-input">
+                            <label for="krise1" class="form-check-label" >Sommerland</label>
+                            <br>
+
+                            <input type="radio" name="krise" id="krise2"value="Hafenland" class="mb-3 form-check-input">
+                            <label for="krise2" class="form-check-label">Hafenland</label>
+                            <br>
+
+                            <input type="radio" name="krise" id="krise3" value="Winterland" class="mb-3 form-check-input">
+                            <label for="krise3" class="form-check-label">Winterland</label>
+                            <br>
+                    </div>
+                </div>
+
+                <div id="kriseempty" class="row">
+                        <div class="col-12 mb-4 text-center" style="color: #e17d6d;">
+                        Bitte wähle ein aktuelles Krisengebiet aus!
+                        </div>
+                </div>
+                    <div class="row justify-content-center ">
+                        <div class="col-6 col-md-2 mb-3">
+                            <button type="button" id="z2" class="btn btn-outline-dark w-100 btn-custom">Zurück! </button>
+                        </div>
+                        <div class="col-6 col-md-2  offset-md-1 mb-3">
+                            <button type="button" id="w2" class="btn btn-outline-dark  w-100 btn-custom">Weiter! </button>
+                            <input type="submit" value="Registrieren!" id="regis1" class="btn btn-outline-dark w-100" style="background-color: #e17d6d;">
+                        </div>
+                        
+                    </div>
+            </div>
+            <!-- Abschnitt: Adresseingabe -->
+            <div id="adresse" class="d-none d-flex flex-column flex-grow-1">
+                <div class="flex-grow-1">
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-5 mb-3">
+                            <h1>Abholdaten</h1> 
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-2 mb-3">
+                            <input type="text" placeholder="Vorname" name="vorname"  autocomplete="given-name"class="w-100 form-control" required>
+                        </div>
+                        <div class="col-12 col-md-3 mb-3">
+                            <input type="text" placeholder="Nachname"name="nachname" autocomplete="family-name" class="w-100 form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-5 mb-3">
+                            <input type="text" placeholder="Straße und Hausnummer" autocomplete="street-address" name="strasse" class="w-100 form-control" required>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-5 mb-3">
+                            <input type="text" placeholder="Adresszusatz (optional)" name="azusatz" class="w-100 form-control">
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-2 mb-3">
+                            <input type="number" id="postalcode" placeholder="PLZ" autocomplete="postal-code" name="plz"class="w-100 form-control" required>
+                        </div>
+                        <div class="col-12 col-md-3 mb-3">
+                            <input type="text" placeholder="Stadt" name="stadt"  autocomplete="address-level2" class="w-100 form-control" required>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-5 mb-3" id="postalcor" style="display: none; color: #e17d6d;">
+                            Bitte gib eine Postleitzahl ein, deren erste zwei Stelle mit unserer übereinstimmen (12345)!
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-5 mb-3">
+                            <input type="number" placeholder="Telefonnummer" autocomplete="tel" name="tel" class="w-100 form-control" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-5 mb-3 text-center">
+                        <div id="adresseempty" style="color: #e17d6d;">Bitte gib deine Daten ein, damit wir deine Kleiderspende abholen können.</div>
+                    </div>
+                </div>
+            <div class="row justify-content-center ">
+                <div class="col-6 col-md-2 mb-3">
+                    <button type="button" id="z3" class="btn btn-outline-dark w-100 btn-custom">Zurück! </button>
+                </div>
+                <div class="col-6 col-md-2  offset-md-1 mb-3">
+                    <button  type="button"id="w3" class="btn btn-outline-dark  w-100 btn-custom">Weiter! </button>
+                </div>
+            </div>
+            </div>
+            <!-- Abschnitt: Datum und Zeitfenster -->           
+            <div id="datum" class="d-none d-flex flex-column flex-grow-1">
+                <div class="flex-grow-1">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-5 mb-3">
+                        <h1>Abholdatum und -zeitpunkt</h1>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-5 mb-3">
+                        <h3>Datum</h3>
+                        <input type="date" id="ddate" name="date" class="form-control" required><br>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-5 mb-3">
+                        <h3>Zeitfenster</h3>
+                        <input type="radio" name="time" id="time1" value="9:00-12:00" required class="mb-3 form-check-input">
+                        <label for="time1" class="form-check-label">Vormittag: 09:00-12:00</label>
+                        <br>
+                        <input type="radio" name="time" id="time2" value="12:00-16:00" class="mb-3 form-check-input">
+                        <label for="time2" class="form-check-label">Nachmittag: 12:00-16:00</label>
+                        <br>
+                        <input type="radio" name="time" id="time3" value="16:00-20:00" class="mb-3 form-check-input">
+                        <label for="time3" class="form-check-label">Abend: 16:00-20:00</label>
+                        <br>
+                    </div>
+                </div>
+                </div>
+                 <div class="row justify-content-center">
+                    <div class="col-12 col-md-5 mb-3 text-center">
+                        <div id="datumempty" style="color: #e17d6d;">Bitte wähle ein Datum und ein Zeitfenster.</div>
+                    </div>
+                </div>
+                
+                <div class="row justify-content-center">
+                <div class="col-6 col-md-2 mb-3">
+                    <button type="button" id="z4"  class="btn btn-outline-dark w-100 btn-custom">Zurück!</button>
+                </div>
+                <div class="col-6 col-md-2 offset-md-1 mb-3">
+                    <input type="submit" value="Registrieren!" id="regis2" class="btn btn-outline-dark w-100" style="background-color: #e17d6d;">
+                </div>
+                </div>
+            </div>
+
+            </form>
+            <div id="ab">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-5 mb-3">
+                        <h1> Registrierung erfolgreich</h1>
+                            <div id="abschluss" style="text-align: justify"> </div>
+                    </div>
+            
+                </div>
+            <div class="row justify-content-center">
+                    <div class="col-12 col-md-2 mb-3">
+                        <button type="button" id="z5" class="btn btn-outline-dark w-100" style="background-color: #e17d6d;">Bearbeiten!</button>
+                    </div>
+                </div>
+            </div>
+        </main>    
+        <footer>
+            <nav class="navbar navbar-expand" style="background-color: #8cb1cd;">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                    <a class ="nav-link" href="impressum.html">Impressum </a> 
+                    </li>
+                    <li class="nav-item">
+                    <a class ="nav-link" href="datenschutz.html">Datenschutz </a>
+                    </li>
+                </ul>
+            </nav>
+        </footer>
+    </body>
+
+</html>
